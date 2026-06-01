@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Activity Time Tracker</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="page">
+    <header class="top">
+      <div class="top__intro">
+        <h1>Activity Time Tracker</h1>
+        <p>Track how long you spend on each activity.</p>
+      </div>
+      <div class="top__total" aria-live="polite">
+        <span class="top__total-label">Total tracked</span>
+        <span class="top__total-value" id="overall-time">00:00:00</span>
+      </div>
+    </header>
+
+    <section class="add-bar" aria-label="Add activity">
+      <form id="add-activity-form" class="add-bar__form">
+        <input
+          id="activity-name"
+          name="activity-name"
+          type="text"
+          placeholder="New activity, e.g. Piano"
+          autocomplete="off"
+          maxlength="60"
+          aria-label="Activity name"
+        >
+        <button type="submit" class="btn btn--primary">Add</button>
+      </form>
+    </section>
+
+    <section class="list-section" aria-label="Activities">
+      <p id="status-message" class="status-message" hidden></p>
+      <ul id="activities-list" class="activity-list" hidden></ul>
+    </section>
+  </div>
+
+  <div id="toast-region" class="toast-region" aria-live="polite" aria-atomic="true"></div>
+
+  <template id="activity-template">
+    <li class="activity" data-activity-id="">
+      <div class="activity__main">
+        <div class="activity__identity">
+          <span class="activity__dot" aria-hidden="true"></span>
+          <button type="button" class="activity__name" title="Click to rename"></button>
+        </div>
+        <time class="activity__duration">00:00:00</time>
+      </div>
+
+      <div class="activity__controls">
+        <button type="button" class="btn btn--icon start-btn" title="Start" aria-label="Start timer">
+          <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M8 5v14l11-7z"/></svg>
+        </button>
+        <button type="button" class="btn btn--icon stop-btn" title="Stop" aria-label="Stop timer">
+          <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M6 6h12v12H6z"/></svg>
+        </button>
+
+        <details class="activity__more">
+          <summary class="btn btn--ghost" aria-label="More options">More</summary>
+          <div class="activity__panel">
+            <label class="field">
+              <span class="field__label">Add minutes</span>
+              <div class="field__row">
+                <input class="manual-minutes" type="number" min="1" step="1" value="15">
+                <button type="button" class="btn btn--secondary manual-add-btn">Add</button>
+              </div>
+            </label>
+            <div class="activity__panel-actions">
+              <button type="button" class="btn btn--ghost reset-btn">Reset time</button>
+              <button type="button" class="btn btn--danger delete-btn">Delete</button>
+            </div>
+          </div>
+        </details>
+      </div>
+    </li>
+  </template>
+
+  <script src="script.js"></script>
+</body>
+</html>
